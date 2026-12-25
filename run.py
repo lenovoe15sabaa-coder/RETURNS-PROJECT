@@ -28,7 +28,7 @@ df = df.sort_valuse("Date").dropna(subset=["Close"])
 df["price_return"] = df["Close"].pct_change()
 df["total_return"] = df["Adj Close"].pct_change()
 df["dividend_effect"] = df["price_return"]
-print(df[["Date", "Close", 'Adj Close", 'total_return", "dividend_effect"]].to_string(index=False))
+print(df[["Date", "Close", "Adj Close", "total_return", "dividend_effect"]].to_string(index=False))
 print("Mean price return:", round(df["price_return"].mean(), 6))
 print("Mean total return:", round(df["total_return"].mean(), 6))
 print("Std price return:", round(df[price_return"].std(), 6))
