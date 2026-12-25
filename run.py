@@ -31,7 +31,7 @@ df["dividend_effect"] = df["price_return"]
 print(df[["Date", "Close", "Adj Close", "total_return", "dividend_effect"]].to_string(index=False))
 print("Mean price return:", round(df["price_return"].mean(), 6))
 print("Mean total return:", round(df["total_return"].mean(), 6))
-print("Std price return:", round(df[price_return"].std(), 6))
+print("Std price return:", round(df["price_return"].std(), 6))
 print("Max dividend effect:", round(df["dividend_effect"].max(), 6))
 print("Sum dividend effect:", round(df["dividend_effect"].sum(), 6))
 
