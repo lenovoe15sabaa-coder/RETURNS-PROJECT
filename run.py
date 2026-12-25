@@ -24,8 +24,7 @@ CSV_DATA = """Date,Close,Adj Close
 """
 df = pd.read_csv(io.StringIO(CSV-DATA))
 df["Date"] = pd.to_datetime(df["Date"])
-                            df = df.sort_valuse("Date").dropna(subset=["Close"])
-
+df = df.sort_valuse("Date").dropna(subset=["Close"])
 df["price_return"] = df["Close"].pct_change()
 df["total_return"] = df["Adj Close"].pct_change()
 df["dividend_effect"] = df["price_return"]
