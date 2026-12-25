@@ -1,5 +1,6 @@
 import io
 import pandas as pd
+
 CSV_DATA = """Date,Close,Adj Close
 2024-01-02,100.00,100.00
 2024-01-03,101.20,101.20
@@ -22,18 +23,18 @@ CSV_DATA = """Date,Close,Adj Close
 2024-01-26,109.10,110.68
 2024-01-29,110.40,111.99
 """
-df = pd.read_csv(io.StringIO(CSV-DATA))
+
+df = pd.read_csv(io.StringIO(CSV_DATA))
 df["Date"] = pd.to_datetime(df["Date"])
-df = df.sort_valuse("Date").dropna(subset=["Close"])
+df = df.sort_values("Date").dropna(subset=["Close"])
+
 df["price_return"] = df["Close"].pct_change()
 df["total_return"] = df["Adj Close"].pct_change()
-df["dividend_effect"] = df["price_return"]
+df["dividend_effect"] = df["total_return"] - df["price_return"]
+
 print(df[["Date", "Close", "Adj Close", "total_return", "dividend_effect"]].to_string(index=False))
 print("Mean price return:", round(df["price_return"].mean(), 6))
 print("Mean total return:", round(df["total_return"].mean(), 6))
 print("Std price return:", round(df["price_return"].std(), 6))
 print("Max dividend effect:", round(df["dividend_effect"].max(), 6))
 print("Sum dividend effect:", round(df["dividend_effect"].sum(), 6))
-
-
-          
